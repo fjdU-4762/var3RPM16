@@ -1,0 +1,49 @@
+﻿<Window x:Class="ShoeStoryRPM16.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учёт обуви в магазине" Height="500" Width="1000">
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Справка">
+                <MenuItem Header="_О программе" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+            <Button Content="Добавить" Width="80" Margin="2" Click="Add_Click"/>
+            <Button Content="Редактировать" Width="80" Margin="2" Click="Edit_Click"/>
+            <Button Content="Удалить" Width="80" Margin="2" Click="Delete_Click"/>
+            <Separator Width="10"/>
+            <Label Content="Поиск:"/>
+            <TextBox x:Name="SearchTextBox" Width="150" Margin="2"/>
+            <Button Content="Найти" Width="60" Margin="2" Click="Search_Click"/>
+            <Separator Width="10"/>
+            <Label Content="Фильтр по фабрике:"/>
+            <ComboBox x:Name="FilterComboBox" Width="150" Margin="2"/>
+            <Button Content="Применить" Width="70" Margin="2" Click="Filter_Click"/>
+            <Button Content="Сбросить" Width="70" Margin="2" Click="ResetFilter_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ShoesDataGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionUnit="FullRow" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="100"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="Кол-во пар" Binding="{Binding Quantity}" Width="80"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:C}}" Width="80"/>
+                <DataGridTextColumn Header="Размеры" Binding="{Binding Sizes}" Width="100"/>
+                <DataGridTextColumn Header="Фабрика" Binding="{Binding Factory}" Width="120"/>
+                <DataGridTextColumn Header="Срок поставки" Binding="{Binding DeliveryDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem x:Name="StatusText" Content="Готов"/>
+        </StatusBar>
+    </DockPanel>
+</Window>

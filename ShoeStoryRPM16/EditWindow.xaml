@@ -1,0 +1,48 @@
+﻿<Window x:Class="ShoeStoryRPM16.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Данные об обуви" Height="400" Width="400" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Артикул:" Margin="3"/>
+        <TextBox x:Name="ArticleTextBox" Grid.Row="0" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Наименование:" Margin="3"/>
+        <TextBox x:Name="NameTextBox" Grid.Row="1" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Количество пар:" Margin="3"/>
+        <TextBox x:Name="QuantityTextBox" Grid.Row="2" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Стоимость одной пары:" Margin="3"/>
+        <TextBox x:Name="PriceTextBox" Grid.Row="3" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Размеры (через запятую):" Margin="3"/>
+        <TextBox x:Name="SizesTextBox" Grid.Row="4" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="5" Grid.Column="0" Content="Фабрика:" Margin="3"/>
+        <TextBox x:Name="FactoryTextBox" Grid.Row="5" Grid.Column="1" Margin="3"/>
+
+        <Label Grid.Row="6" Grid.Column="0" Content="Срок поставки:" Margin="3"/>
+        <DatePicker x:Name="DeliveryDatePicker" Grid.Row="6" Grid.Column="1" Margin="3"/>
+
+        <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Сохранить" Width="80" Margin="3" Click="Save_Click"/>
+            <Button Content="Отмена" Width="80" Margin="3" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
